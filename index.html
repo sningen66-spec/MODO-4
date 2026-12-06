@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>МОДО — 4 класс (1 полугодие) • Интерактивное тестирование</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f0f4fc;
+    color: #17233b;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(135deg, #1d4ed8, #5b21b6);
+    color: #fff;
+    padding: 22px 18px;
+    box-shadow: 0 4px 14px rgba(23, 35, 59, 0.15);
+  }
+  header .wrap { max-width: 920px; margin: 0 auto; }
+  header h1 { margin: 0 0 6px; font-size: 24px; }
+  header p { margin: 0; opacity: 0.92; font-size: 15px; }
+  main { max-width: 920px; margin: 22px auto 40px; padding: 0 14px; }
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 16px;
+    box-shadow: 0 6px 20px rgba(23, 35, 59, 0.08);
+  }
+  .hidden { display: none !important; }
+  label.field-label { display: block; font-weight: 600; margin-bottom: 6px; color: #334155; }
+  input[type="text"], select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 16px;
+    margin-bottom: 14px;
+    outline: none;
+  }
+  input[type="text"]:focus, select:focus { border-color: #2563eb; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .bar { height: 10px; background: #e2e8f0; border-radius: 20px; overflow: hidden; margin: 12px 0; }
+  .fill { height: 100%; background: linear-gradient(90deg, #10b981, #059669); width: 0%; transition: width 0.25s; }
+  .top-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 14px; color: #475569; }
+  .badge {
+    display: inline-block;
+    background: #ede9fe;
+    color: #5b21b6;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 8px;
+    letter-spacing: 0.4px;
+  }
+  .q-title { font-size: 19px; margin: 12px 0 16px; color: #0f172a; }
+  .reading-box {
+    background: #f8fafc;
+    border-left: 4px solid #3b82f6;
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 15.5px;
+    color: #1e293b;
+  }
+  .reading-box h4 { margin: 0 0 6px; color: #1d4ed8; font-size: 16px; }
+  .opt {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    margin: 9px 0;
+    border: 1.5px solid #dbe2ef;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: #fff;
+  }
+  .opt:hover { background: #f1f5ff; border-color: #93c5fd; }
+  .opt input { margin-right: 12px; transform: scale(1.15); }
+  .opt.correct { border-color: #16a34a; background: #dcfce7; font-weight: 600; }
+  .opt.wrong { border-color: #dc2626; background: #fee2e2; }
+
+  .nav-dots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .dot {
+    width: 30px; height: 30px; border-radius: 8px; border: 1px solid #cbd5e1;
+    background: #f8fafc; font-size: 12px; font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .dot.answered { background: #dbeafe; border-color: #3b82f6; color: #1e40af; }
+  .dot.active { outline: 2px solid #5b21b6; }
+  .dot.res-ok { background: #bbf7d0; border-color: #16a34a; color: #14532d; }
+  .dot.res-err { background: #fecaca; border-color: #dc2626; color: #7f1d1d; }
+
+  button.btn {
+    border: 0; border-radius: 11px; padding: 12px 20px; font-size: 15px;
+    background: #2563eb; color: #fff; font-weight: 700; cursor: pointer;
+    margin-right: 8px; margin-top: 6px;
+  }
+  button.btn:hover { background: #1d4ed8; }
+  button.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.btn-green { background: #059669; }
+  button.btn-green:hover { background: #047857; }
+  button.btn-gray { background: #64748b; }
+  button.btn-gray:hover { background: #475569; }
+
+  table.res-table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+  table.res-table th, table.res-table td {
+    border: 1px solid #e2e8f0; padding: 11px 14px; text-align: left;
+  }
+  table.res-table th { background: #f1f5f9; color: #334155; }
+  .total-row { font-weight: 800; background: #eff6ff; font-size: 17px; }
+  .status-box {
+    padding: 12px 15px; border-radius: 10px; margin-top: 12px; font-weight: 600;
+    background: #fef9c3; color: #854d0e; border: 1px solid #fde047;
+  }
+  .status-ok { background: #dcfce7; color: #166534; border-color: #86efac; }
+  .status-err { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Мониторинг образовательных достижений обучающихся (МОДО) • 4 класс</h1>
+    <p>Итоговый срез за 1 полугодие • 50 заданий (Математика, Естествознание, Читательская грамотность)</p>
+  </div>
+</header>
+
+<main>
+  <!-- ЭКРАН 1: РЕГИСТРАЦИЯ УЧЕНИКА -->
+  <div class="card" id="start-screen">
+    <h2>Вход в систему тестирования</h2>
+    <p style="color:#475569; margin-top:-6px;">Для каждого ученика формируется индивидуальный вариант из 50 однотипных заданий по программе 1 полугодия 4 класса.</p>
+    <div class="grid-2">
+      <div>
+        <label class="field-label" for="student-name">Фамилия и Имя ученика *</label>
+        <input type="text" id="student-name" placeholder="Например: Алихан Сериков" required>
+      </div>
+      <div>
+        <label class="field-label" for="student-class">Класс *</label>
+        <select id="student-class">
+          <option value="4 «А»">4 «А»</option>
+          <option value="4 «Б»">4 «Б»</option>
+          <option value="4 «В»">4 «В»</option>
+          <option value="4 «Г»">4 «Г»</option>
+          <option value="4 класс">4 класс</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-green" id="start-btn">Начать тестирование</button>
+  </div>
+
+  <!-- ЭКРАН 2: ПРОХОЖДЕНИЕ ТЕСТА -->
+  <div class="hidden" id="test-screen">
+    <div class="card">
+      <div class="top-meta">
+        <span id="student-badge"></span>
+        <span id="counter"></span>
+      </div>
+      <div class="bar"><div class="fill" id="fill"></div></div>
+      <div class="nav-dots" id="nav-dots"></div>
+    </div>
+
+    <div class="card" id="question-card"></div>
+
+    <div class="card">
+      <button class="btn" id="prev">← Назад</button>
+      <button class="btn" id="next">Далее →</button>
+      <button class="btn btn-green" id="finish">Завершить тест и отправить результат</button>
+    </div>
+  </div>
+
+  <!-- ЭКРАН 3: РЕЗУЛЬТАТЫ -->
+  <div class="card hidden" id="result-screen">
+    <h2>Результаты тестирования МОДО</h2>
+    <p id="res-student-info" style="font-weight:600; color:#334155;"></p>
+    <table class="res-table">
+      <thead>
+        <tr>
+          <th>Предметное направление МОДО</th>
+          <th>Набрано баллов</th>
+          <th>Максимум</th>
+          <th>Успешность</th>
+        </tr>
+      </thead>
+      <tbody id="res-tbody"></tbody>
+    </table>
+    <div id="drive-status" class="status-box">Отправка результатов на Google Диск учителя...</div>
+    <div style="margin-top:16px;">
+      <button class="btn" id="review-btn">Посмотреть разбор ответов</button>
+      <button class="btn btn-gray" id="download-json-btn">Скачать резервный файл результата</button>
+    </div>
+  </div>
+</main>
+
+<script>
+// ============================================================================
+// URL ВЕБ-ПРИЛОЖЕНИЯ GOOGLE APPS SCRIPT (ОТПРАВКА НА GOOGLE ДИСК УЧИТЕЛЯ)
+const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbx9o5mHAjZ_Gtif9bspJRXf8domoqx0AV3xTidNux97L10zMvQmds8FY_Ezz5jhAUjJEQ/exec";
+// ============================================================================
+
+function getGasUrl() {
+  return GAS_WEBAPP_URL;
+}
+
+// Вспомогательные функции генерации случайных чисел и перемешивания
+const rnd = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function fmtNum(n) {
+  return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+}
+function makeQuestion(section, num, question, correctText, distractors, readingText = null) {
+  const uniqueDistractors = [...new Set(distractors.filter(d => d !== correctText))].slice(0, 3);
+  while (uniqueDistractors.length < 3) {
+    uniqueDistractors.push(correctText + " ");
+  }
+  const options = shuffle([correctText, ...uniqueDistractors]);
+  return {
+    section,
+    number: num,
+    question,
+    options,
+    answerIndex: options.indexOf(correctText),
+    readingText
+  };
+}
+
+// ============================================================================
+// 1. ГЕНЕРАТОР ЗАДАНИЙ: МАТЕМАТИЧЕСКАЯ ГРАМОТНОСТЬ (20 ЗАДАНИЙ ПО КТП 4 КЛАССА)
+// ============================================================================
+function generateMathQuestions() {
+  const qs = [];
+  const sec = "Математическая грамотность";
+
+  // 1. Сложение многозначных чисел (4.1.2.8)
+  {
+    const a = rnd(18500, 46900), b = rnd(6400, 19800);
+    const ans = a + b;
+    qs.push(makeQuestion(sec, 1,
+      `В библиотеку привезли ${fmtNum(a)} книг и ${fmtNum(b)} журналов. Сколько всего изданий привезли?`,
+      fmtNum(ans), [fmtNum(ans - 100), fmtNum(ans + 1000), fmtNum(ans - 10)]
+    ));
+  }
+  // 2. Вычитание многозначных чисел из круглого числа (4.1.2.8)
+  {
+    const a = pick([70000, 80000, 90000, 100000]), b = rnd(24350, 58745);
+    const ans = a - b;
+    qs.push(makeQuestion(sec, 2,
+      `Вычисли: ${fmtNum(a)} − ${fmtNum(b)}.`,
+      fmtNum(ans), [fmtNum(ans + 1000), fmtNum(ans + 100), fmtNum(ans - 1000)]
+    ));
+  }
+  // 3. Письменное умножение многозначного числа на однозначное (4.1.2.3)
+  {
+    const a = rnd(2340, 6890), b = rnd(4, 8);
+    const ans = a * b;
+    qs.push(makeQuestion(sec, 3,
+      `Вычисли: ${fmtNum(a)} × ${b}.`,
+      fmtNum(ans), [fmtNum(ans - a), fmtNum(ans + 100), fmtNum(ans - 40)]
+    ));
+  }
+  // 4. Письменное деление многозначного числа на однозначное (4.1.2.3)
+  {
+    const q = rnd(620, 940), d = rnd(6, 9);
+    const dividend = q * d;
+    qs.push(makeQuestion(sec, 4,
+      `Вычисли: ${fmtNum(dividend)} : ${d}.`,
+      fmtNum(q), [fmtNum(q + 20), fmtNum(q - 10), fmtNum(q * 10)]
+    ));
+  }
+  // 5. Умножение чисел, оканчивающихся нулями (4.1.2.12)
+  {
+    const a = rnd(210, 480) * 100, b = rnd(2, 4) * 10;
+    const ans = a * b;
+    qs.push(makeQuestion(sec, 5,
+      `Вычисли: ${fmtNum(a)} × ${b}.`,
+      fmtNum(ans), [fmtNum(ans / 10), fmtNum(ans * 10), fmtNum(ans + 10000)]
+    ));
+  }
+  // 6. Умножение на круглые сотни (4.1.2.12)
+  {
+    const a = rnd(115, 245) * 100, b = rnd(2, 4) * 100;
+    const ans = a * b;
+    qs.push(makeQuestion(sec, 6,
+      `Вычисли: ${fmtNum(a)} × ${b}.`,
+      fmtNum(ans), [fmtNum(ans / 100), fmtNum(ans / 10), fmtNum(ans * 10)]
+    ));
+  }
+  // 7. Деление чисел, оканчивающихся нулями, на круглые сотни (4.1.2.12)
+  {
+    const q = rnd(240, 680), d = rnd(2, 5) * 100;
+    const dividend = q * d;
+    qs.push(makeQuestion(sec, 7,
+      `Вычисли: ${fmtNum(dividend)} : ${d}.`,
+      fmtNum(q), [fmtNum(q * 10), fmtNum(q * 100), fmtNum(q + 120)]
+    ));
+  }
+  // 8. Деление многозначного числа с нулём в частном на круглое число (4.1.2.13)
+  {
+    const q = rnd(4, 8) * 100 + rnd(3, 9), d = rnd(2, 4) * 10;
+    const dividend = q * d;
+    qs.push(makeQuestion(sec, 8,
+      `Вычисли: ${fmtNum(dividend)} : ${d}.`,
+      fmtNum(q), [fmtNum(q * 10), fmtNum(Math.floor(q / 100) * 10 + (q % 10)), fmtNum(q + 100)]
+    ));
+  }
+  // 9. Умножение на двузначное число в текстовой задаче (4.1.2.12)
+  {
+    const boxes = rnd(14, 24), perBox = rnd(16, 28);
+    const ans = boxes * perBox;
+    qs.push(makeQuestion(sec, 9,
+      `В школьную столовую привезли ${boxes} коробок сока по ${perBox} пакета в каждой. Сколько всего пакетов сока привезли?`,
+      `${ans}`, [`${ans - 20}`, `${ans + 10}`, `${ans + 30}`]
+    ));
+  }
+  // 10. Составная задача на нахождение остатка (4.5.1.2)
+  {
+    const buses = rnd(5, 8), seats = rnd(42, 52), kids = buses * seats - rnd(17, 38);
+    const ans = buses * seats - kids;
+    qs.push(makeQuestion(sec, 10,
+      `Для экскурсии заказали ${buses} автобусов по ${seats} мест. В поездку отправились ${kids} учеников. Сколько свободных мест осталось?`,
+      `${ans}`, [`${ans + 10}`, `${ans - 10}`, `${ans + 12}`]
+    ));
+  }
+  // 11. Зависимость между величинами: цена, количество, стоимость (4.5.1.2)
+  {
+    const kg1 = rnd(2, 4), p1 = rnd(650, 950), kg2 = rnd(2, 3), p2 = rnd(1100, 1400);
+    const ans = kg1 * p1 + kg2 * p2;
+    qs.push(makeQuestion(sec, 11,
+      `В магазине купили ${kg1} кг яблок по ${fmtNum(p1)} тг и ${kg2} кг груш по ${fmtNum(p2)} тг. Сколько заплатили за всю покупку?`,
+      `${fmtNum(ans)} тг`, [`${fmtNum(ans - 200)} тг`, `${fmtNum(ans + 150)} тг`, `${fmtNum(ans - 400)} тг`]
+    ));
+  }
+  // 12. Нахождение скорости по расстоянию и времени (4.2.1.8)
+  {
+    const v = rnd(65, 95), t = rnd(3, 5), s = v * t;
+    qs.push(makeQuestion(sec, 12,
+      `Поезд прошёл ${s} км за ${t} ч с постоянной скоростью. Какова его скорость?`,
+      `${v} км/ч`, [`${v - 10} км/ч`, `${v + 15} км/ч`, `${v + 20} км/ч`]
+    ));
+  }
+  // 13. Нахождение расстояния по скорости и времени (4.2.1.8)
+  {
+    const v = rnd(55, 85), t = rnd(3, 5), s = v * t;
+    qs.push(makeQuestion(sec, 13,
+      `Автобус ехал ${t} ч со скоростью ${v} км/ч. Какое расстояние он преодолел?`,
+      `${s} км`, [`${s - 15} км`, `${s + 10} км`, `${s + 25} км`]
+    ));
+  }
+  // 14. Единицы времени (4.1.3.3, 4.1.3.5)
+  {
+    const startH = rnd(8, 11), startM = pick([15, 20, 25, 30]), dur = 45;
+    const totalM = startH * 60 + startM + dur;
+    const endH = Math.floor(totalM / 60), endM = totalM % 60;
+    const fmtTime = (h, m) => `${h} ч ${m < 10 ? "0" + m : m} мин`;
+    qs.push(makeQuestion(sec, 14,
+      `Урок начался в ${fmtTime(startH, startM)} и длился ${dur} минут. Когда он закончился?`,
+      fmtTime(endH, endM), [fmtTime(endH, (endM + 10) % 60), fmtTime(startH, 55), fmtTime(endH + 1, endM)]
+    ));
+  }
+  // 15. Действия с величинами массы (4.1.3.3, 4.1.3.4)
+  {
+    const totalKg = rnd(20, 35), usedKg = rnd(6, 14), usedG = pick([250, 500, 750]);
+    const remTotalG = totalKg * 1000 - (usedKg * 1000 + usedG);
+    const remKg = Math.floor(remTotalG / 1000), remG = remTotalG % 1000;
+    qs.push(makeQuestion(sec, 15,
+      `В мешке было ${totalKg} кг муки. Израсходовали ${usedKg} кг ${usedG} г. Сколько муки осталось?`,
+      `${remKg} кг ${remG} г`, [`${remKg + 1} кг ${remG} г`, `${remKg - 1} кг ${remG} г`, `${remKg} кг ${1000 - remG} г`]
+    ));
+  }
+  // 16. Периметр прямоугольника (4.3.1.2)
+  {
+    const a = rnd(14, 24), b = rnd(6, 12);
+    const p = 2 * (a + b);
+    qs.push(makeQuestion(sec, 16,
+      `Прямоугольная площадка имеет длину ${a} м и ширину ${b} м. Найди её периметр.`,
+      `${p} м`, [`${a * b} м`, `${a + b} м`, `${p + 6} м`]
+    ));
+  }
+  // 17. Площадь прямоугольника (4.3.1.2)
+  {
+    const a = rnd(11, 16), b = rnd(6, 9);
+    const s = a * b;
+    qs.push(makeQuestion(sec, 17,
+      `Площадь прямоугольника со сторонами ${a} см и ${b} см равна…`,
+      `${s} см²`, [`${2 * (a + b)} см²`, `${a + b} см²`, `${s * 2} см²`]
+    ));
+  }
+  // 18. Нахождение доли числа (4.1.3.5)
+  {
+    const part = rnd(5, 9), denom = pick([3, 4, 5]), total = part * denom;
+    const partName = denom === 3 ? "Треть" : denom === 4 ? "Четверть" : "Пятая часть";
+    qs.push(makeQuestion(sec, 18,
+      `В классе ${total} учеников. ${partName} класса занимается шахматами. Сколько это учеников?`,
+      `${part}`, [`${part - 1}`, `${part + 1}`, `${part + 2}`]
+    ));
+  }
+  // 19. Решение уравнения на нахождение неизвестного множителя (4.2.2.2)
+  {
+    const x = rnd(40, 90), k = rnd(12, 18), prod = x * k;
+    qs.push(makeQuestion(sec, 19,
+      `Найди неизвестное число: x × ${k} = ${fmtNum(prod)}.`,
+      `${x}`, [`${x - 10}`, `${x + 10}`, `${x + 2}`]
+    ));
+  }
+  // 20. Закономерность в последовательности чисел (4.4.3.1)
+  {
+    const start = rnd(35, 50) * 100, step = pick([200, 300, 400]);
+    const seq = [start, start - step, start - 2 * step, start - 3 * step];
+    const nextVal = start - 4 * step;
+    qs.push(makeQuestion(sec, 20,
+      `Продолжи закономерность: ${seq.map(fmtNum).join(", ")}, …`,
+      fmtNum(nextVal), [fmtNum(nextVal + 100), fmtNum(nextVal - 100), fmtNum(nextVal + step)]
+    ));
+  }
+  return qs;
+}
+
+// ============================================================================
+// 2. БАНК ЗАДАНИЙ: ЕСТЕСТВЕННОНАУЧНАЯ ГРАМОТНОСТЬ (20 ОДНОТИПНЫХ ПАР ПО КТП 4 КЛ)
+// Разделы 1 полугодия: Растения, Животные, Человек (выделит. и нервн. системы),
+// Вещества и их свойства, Воздух, Вода, Круговорот воды, Растворимость, Загрязнение.
+// ============================================================================
+const scienceBank = [
+  [
+    ["Чем низшие растения (например, водоросли) отличаются от высших растений?", "У них нет настоящих корней, стеблей и листьев", ["У них есть крупные цветки и плоды", "Они растут только в пустыне", "Они не способны к фотосинтезу"]],
+    ["Какое растение относится к высшим споровым растениям?", "Папоротник", ["Морская капуста (ламинария)", "Хламидомонада", "Спирогира"]]
+  ],
+  [
+    ["Что образуется у цветковых растений в результате опыления и оплодотворения?", "Семя с зародышем нового растения", ["Только корни растения", "Минеральные соли в почве", "Водяной пар в воздухе"]],
+    ["Какой способ распространения семян характерен для одуванчика и клёна?", "С помощью ветра (лёгкие парашютики и крылатки)", ["Только с помощью подводных течений", "С помощью электрического тока", "С помощью магнитного поля"]]
+  ],
+  [
+    ["Какая мера помогает защитить редкие виды растений от исчезновения?", "Создание заповедников и занесение растений в Красную книгу", ["Вырубка лесов под пастбища", "Сбор всех цветущих растений на букеты", "Выжигание сухой травы весной"]],
+    ["Почему нельзя срывать редкие лесные первоцветы?", "У растения не образуются семена, и вид может исчезнуть", ["От этого сразу прекращается ветер", "Цветы превращаются в камни", "Почва становится металлической"]]
+  ],
+  [
+    ["Какова правильная последовательность развития бабочки?", "Яйцо → гусеница (личинка) → куколка → взрослое насекомое", ["Куколка → яйцо → взрослая бабочка → гусеница", "Яйцо → куколка → гусеница → взрослая бабочка", "Взрослая бабочка → гусеница → яйцо → куколка"]],
+    ["Какое животное развивается с полным превращением (через стадию куколки)?", "Майский жук", ["Кузнечик", "Стрекоза", "Таракан"]]
+  ],
+  [
+    ["Какое звено почти всегда стоит в начале пищевой цепи на суше?", "Растения (производители органических веществ)", ["Хищные птицы", "Крупные хищные звери", "Насекомоядные животные"]],
+    ["Укажи правильно составленную пищевую цепь:", "Клевер → заяц → лисица", ["Лисица → заяц → клевер", "Волк → трава → кузнечик", "Щука → карась → водоросли"]]
+  ],
+  [
+    ["Как называют взаимовыгодное сожительство двух разных организмов (симбиоз)?", "Когда оба организма приносят друг другу пользу (например, пчела и цветок)", ["Когда один организм полностью уничтожает другой", "Когда животные впадают в зимнюю спячку", "Когда растение сбрасывает листья осенью"]],
+    ["Примером симбиоза (взаимовыгодных отношений) в природе является…", "Берёза и гриб подберёзовик", ["Волк и заяц", "Щука и плотва", "Тля и божья коровка"]]
+  ],
+  [
+    ["С какой целью в Казахстане создают национальные парки и заповедники?", "Для сохранения редких животных, растений и природных комплексов", ["Для добычи полезных ископаемых", "Для строительства крупных заводов", "Для неограниченной охоты и рыбалки"]],
+    ["Какое животное Казахстана занесено в Красную книгу как редкий и охраняемый вид?", "Снежный барс (ирбис)", ["Серая ворона", "Домовая мышь", "Рыжий таракан"]]
+  ],
+  [
+    ["Какой главный орган выделительной системы человека очищает кровь от вредных продуктов обмена?", "Почки", ["Лёгкие", "Желудок", "Сердце"]],
+    ["Какова основная роль выделительной системы в организме человека?", "Удаление из организма ненужных и вредных жидких веществ", ["Переваривание твёрдой пищи", "Передача нервных импульсов в мышцы", "Опора и защита внутренних органов"]]
+  ],
+  [
+    ["Какой орган координирует работу всех систем организма человека?", "Головной и спинной мозг (нервная система)", ["Только желудок", "Только кожа", "Только кости скелета"]],
+    ["Какую функцию выполняет нервная система человека?", "Воспринимает сигналы из внешней среды и управляет реакциями организма", ["Перекачивает кровь по сосудам", "Очищает кровь от солей", "Обеспечивает газообмен в альвеолах"]]
+  ],
+  [
+    ["Что помогает сохранить здоровье нервной системы школьника?", "Полноценный сон, чередование учёбы и отдыха, прогулки", ["Работа за компьютером до глубокой ночи", "Постоянный шум и недосыпание", "Отказ от прогулок на свежем воздухе"]],
+    ["Почему вредно длительное сидение за экраном без перерыва?", "Переутомляются глаза и нервная система, снижается внимание", ["Укрепляются мышцы спины", "Улучшается зрение в темноте", "Ускоряется рост костей"]]
+  ],
+  [
+    ["Какое вещество при комнатной температуре является жидким и прозрачным?", "Чистая вода", ["Поваренная соль", "Медный провод", "Мел"]],
+    ["Какое свойство позволяет использовать резину для изготовления перчаток электрика?", "Резина не проводит электрический ток и является гибкой", ["Резина отлично проводит ток", "Резина растворяется в холодной воде", "Резина притягивается магнитом"]]
+  ],
+  [
+    ["Как движется воздух при нагревании и охлаждении в природе?", "Тёплый воздух поднимается вверх, а холодный опускается вниз", ["Тёплый воздух всегда опускается вниз", "Воздух вообще не перемещается", "Холодный воздух поднимается выше тёплого"]],
+    ["Почему возникает ветер у поверхности Земли?", "Из-за неравномерного нагревания воздуха и разницы давления", ["Из-за вращения мельниц", "Из-за того, что деревья качают ветвями", "Из-за притяжения Луны к облакам"]]
+  ],
+  [
+    ["Какое действие помогает сохранять чистоту воздуха в городах?", "Озеленение улиц и установка очистных фильтров на заводах", ["Сжигание опавших листьев и мусора во дворах", "Увеличение числа машин с неисправным двигателем", "Вырубка городских парков"]],
+    ["Какой газ в воздухе необходим человеку и животным для дыхания?", "Кислород", ["Углекислый газ", "Азот", "Гелий"]]
+  ],
+  [
+    ["Что происходит с водой при испарении с поверхности водоёмов?", "Жидкая вода превращается в невидимый водяной пар", ["Вода превращается в кристаллы соли", "Вода становится твёрдым льдом", "Вода навсегда исчезает из природы"]],
+    ["Как образуются облака в атмосфере?", "Водяной пар поднимается вверх, охлаждается и конденсируется в мельчайшие капельки", ["Ветер поднимает с земли белую вату", "Солнце замораживает речную воду", "Птицы переносят воду в клювах"]]
+  ],
+  [
+    ["Какие атмосферные осадки выпадают из облаков?", "Дождь, снег, град", ["Только роса и иней", "Только туман", "Только ветер и гром"]],
+    ["В каком состоянии находится вода в виде града и снега?", "В твёрдом состоянии", ["В газообразном состоянии", "В жидком состоянии", "Одновременно в жидком и газообразном"]]
+  ],
+  [
+    ["Какое вещество хорошо растворяется в воде?", "Поваренная соль", ["Речной песок", "Подсолнечное масло", "Мелкие камешки"]],
+    ["Как можно ускорить растворение сахара в стакане воды?", "Подогреть воду и перемешать её ложкой", ["Охладить воду до льда и не трогать", "Добавить в стакан речной песок", "Поставить стакан в тёмный шкаф"]]
+  ],
+  [
+    ["Какой смесью является прозрачный раствор соли в воде?", "Однородной смесью, где частицы соли равномерно распределены в воде", ["Неоднородной смесью с осадком на дне", "Чистым твёрдым веществом", "Газообразным веществом"]],
+    ["Как можно очистить воду от нерастворимых частиц песка и глины?", "Пропустить воду через фильтр (фильтрование)", ["Добавить в воду ещё больше соли", "Просто взболтать воду ложкой", "Заморозить воду в морозильнике"]]
+  ],
+  [
+    ["Что является опасным источником загрязнения рек и озёр?", "Сброс неочищенных сточных вод предприятий и бытового мусора", ["Обитание в реке рыб и раков", "Рост прибрежных камышей", "Выпадение чистого дождя"]],
+    ["К каким последствиям приводит загрязнение водоёмов нефтепродуктами и химикатами?", "К гибели водных растений, рыб и ухудшению качества питьевой воды", ["К увеличению количества чистой питьевой воды", "К ускоренному размножению редких рыб", "К очищению дна водоёма"]]
+  ],
+  [
+    ["Почему вода в природе не заканчивается, несмотря на постоянное испарение?", "Благодаря непрерывному круговороту воды в природе", ["Потому что вода не умеет испаряться", "Потому что вся вода хранится под землёй", "Потому что облака создают новую воду из камней"]],
+    ["Что происходит с каплей воды в круговороте после того, как она выпала дождём на сушу?", "Часть впитывается в почву, часть стекает в реки и снова испаряется", ["Она навсегда остаётся лежать на одном месте", "Она превращается в песок", "Она больше никогда не попадает в атмосферу"]]
+  ],
+  [
+    ["Почему для проведения научного наблюдения или эксперимента важно заранее составить план?", "Чтобы точно проверить гипотезу, соблюсти порядок действий и получить верный вывод", ["Чтобы не записывать результаты опыта", "Чтобы угадать ответ без проведения опыта", "Чтобы изменить условия опыта в середине работы"]],
+    ["Какой метод исследования используется, когда ученик проверяет, растворяется ли мел в воде?", "Эксперимент (опыт)", ["Только чтение сказки", "Измерение длины класса", "Наблюдение за звёздами в телескоп"]]
+  ]
+];
+
+function generateScienceQuestions() {
+  return scienceBank.map((pair, idx) => {
+    const item = pick(pair);
+    return makeQuestion("Естественнонаучная грамотность", idx + 1, item[0], item[1], item[2]);
+  });
+}
+
+// ============================================================================
+// 3. БАНК ТЕКСТОВ И ЗАДАНИЙ: ЧИТАТЕЛЬСКАЯ ГРАМОТНОСТЬ (10 ЗАДАНИЙ ПО КТП 4 КЛ)
+// ============================================================================
+const readingTexts = [
+  {
+    title: "Как лес хранит воду",
+    body: "Лес называют зелёным щитом нашей планеты. Когда идёт дождь, кроны деревьев задерживают часть капель, поэтому вода стекает на землю медленно и не размывает плодородный слой почвы. Мощные корни деревьев, словно губка, впитывают влагу и удерживают её в земле, питая лесные ручьи и родники даже в жаркое лето. Через листья деревья испаряют воду обратно в воздух, помогая образовываться облакам. Если на большой площади вырубить лес, дождевая вода быстро стечёт по склонам, унося почву, а небольшие речки могут обмелеть.",
+    questions: [
+      ["Какова главная тема прочитанного текста?", "Роль леса в сохранении и круговороте воды в природе", ["Как правильно строить дома из дерева", "Какие животные живут в пустыне", "Как измеряют глубину океана"]],
+      ["Почему во время дождя в лесу не размывается плодородный слой почвы?", "Кроны деревьев задерживают капли, и вода стекает на землю медленно", ["В лесу никогда не идут сильные дожди", "Почва в лесу состоит из твёрдого камня", "Ветер уносит всю воду обратно в облака"]],
+      ["С чем в тексте сравниваются корни деревьев?", "С губкой, которая впитывает и удерживает влагу", ["С железным гвоздём", "Со стеклянным стаканом", "С песчаной дюной"]],
+      ["Как деревья возвращают воду обратно в атмосферу?", "Испаряют влагу через листья", ["Разбрызгивают воду ветвями", "Превращают почву в пар", "Выталкивают воду из рек"]],
+      ["Что может произойти после массовой вырубки леса?", "Дождевая вода размоет почву, а небольшие речки обмелеют", ["В лесу появится больше родников", "Почва станет более влажной и крепкой", "Облака перестанут двигаться по небу"]],
+      ["Какое слово ближе всего по смыслу к слову «влага» в тексте?", "Вода", ["Песок", "Ветер", "Тень"]],
+      ["К какому типу речи относится данный текст?", "Текст-рассуждение с элементами объяснения", ["Стихотворение о зиме", "Кулинарный рецепт", "Рекламное объявление"]],
+      ["Какой вывод подтверждается содержанием текста?", "Охрана лесов помогает беречь водные ресурсы и почву", ["Леса мешают круговороту воды", "Чем меньше деревьев, тем полноводнее реки", "Корни растений не нуждаются в воде"]],
+      ["Какое событие логично поставить первым при пересказе роли леса во время дождя?", "Кроны деревьев задерживают часть дождевых капель", ["Небольшие речки мелеют", "Испарившаяся вода превращается в облака", "Родники пересыхают"]],
+      ["Какой заголовок точнее всего отражает основную мысль текста?", "Лес — хранитель влаги и почвы", ["Путешествие по горным вершинам", "Тайны подводных пещер", "Как построить мост через реку"]]
+    ]
+  },
+  {
+    title: "Невидимое одеяло Земли",
+    body: "Нашу планету окружает воздушная оболочка — атмосфера. Мы не видим чистый воздух, но постоянно ощущаем его: чувствуем дуновение ветерка, слышим шелест листьев. Атмосфера защищает Землю, словно тёплое невидимое одеяло. Днём она не даёт солнечным лучам сжечь всё живое, а ночью удерживает тепло планеты, не позволяя ей мгновенно остыть. Кроме того, в плотных слоях атмосферы сгорает большинство космических камней — метеоритов, не долетая до поверхности Земли. Чтобы воздух оставался чистым, людям важно беречь парки, сажать деревья и уменьшать выбросы дыма.",
+    questions: [
+      ["О чём главным образом рассказывается в тексте?", "О значении воздушной оболочки Земли для всего живого", ["О строении подводных лодок", "О том, как добывают каменный уголь", "О жизни пингвинов в Антарктиде"]],
+      ["С чем автор сравнивает атмосферу Земли?", "С тёплым невидимым одеялом", ["С каменной стеной", "С зеркальным озером", "С глубоким колодцем"]],
+      ["Как атмосфера помогает планете в ночное время?", "Удерживает тепло и не даёт Земле быстро остыть", ["Освещает Землю вместо Солнца", "Замораживает все океаны", "Останавливает движение ветра"]],
+      ["Что происходит в атмосфере с большинством космических камней?", "Они сгорают, не долетая до поверхности Земли", ["Они превращаются в дождевые капли", "Они остаются висеть над облаками", "Они падают только в пустынях"]],
+      ["Как человек может помочь сохранить чистоту воздуха?", "Сажать деревья, беречь парки и сокращать выбросы дыма", ["Вырубать леса вокруг городов", "Сжигать пластик на открытом воздухе", "Отказаться от проветривания помещений"]],
+      ["Какое слово в тексте является синонимом слова «дуновение»?", "Лёгкое движение воздуха (ветерок)", ["Сильный гром", "Тёмная тень", "Холодный лёд"]],
+      ["Какой признак чистого воздуха упоминается в тексте?", "Он невидим для глаз человека", ["Он имеет яркий синий цвет", "Он всегда пахнет дымом", "Он твёрдый на ощупь"]],
+      ["Какой вывод можно сделать из текста?", "Без атмосферы жизнь на Земле была бы невозможна", ["Воздух нужен только птицам", "Космические камни безопасны без атмосферы", "Деревья не влияют на чистоту воздуха"]],
+      ["Какое предложение выражает главную мысль последнего абзаца?", "Люди должны заботиться о чистоте воздуха", ["Ветер качает листья деревьев", "Солнце светит только днём", "Метеориты состоят из железа"]],
+      ["Какое название лучше всего подходит к этому тексту?", "Атмосфера — защитница Земли", ["Путешествие на Луну", "Как устроен компас", "Загадки морских глубин"]]
+    ]
+  }
+];
+
+function generateReadingQuestions() {
+  const chosenText = pick(readingTexts);
+  return chosenText.questions.map((qItem, idx) =>
+    makeQuestion("Читательская грамотность", idx + 1, qItem[0], qItem[1], qItem[2], chosenText)
+  );
+}
+
+// ============================================================================
+// СОСТОЯНИЕ И ЛОГИКА ИНТЕРФЕЙСА
+// ============================================================================
+let state = {
+  studentName: "",
+  studentClass: "",
+  variantId: "",
+  questions: [],
+  answers: {},
+  currentIndex: 0,
+  finished: false,
+  resultPayload: null
+};
+
+document.getElementById("start-btn").onclick = () => {
+  const name = document.getElementById("student-name").value.trim();
+  const cls = document.getElementById("student-class").value;
+  if (!name) {
+    alert("Пожалуйста, введи Фамилию и Имя перед началом теста.");
+    return;
+  }
+  state.studentName = name;
+  state.studentClass = cls;
+  state.variantId = "V-" + Math.random().toString(36).substring(2, 7).toUpperCase();
+  state.questions = [
+    ...generateMathQuestions(),
+    ...generateScienceQuestions(),
+    ...generateReadingQuestions()
+  ];
+  state.answers = {};
+  state.currentIndex = 0;
+  state.finished = false;
+
+  document.getElementById("start-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("test-screen").classList.remove("hidden");
+  document.getElementById("student-badge").textContent = `${name} • ${cls} • Вариант ${state.variantId}`;
+
+  buildDots();
+  renderQuestion();
+};
+
+function buildDots() {
+  const wrap = document.getElementById("nav-dots");
+  wrap.innerHTML = "";
+  state.questions.forEach((q, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "dot";
+    btn.textContent = i + 1;
+    btn.onclick = () => {
+      state.currentIndex = i;
+      renderQuestion();
+    };
+    wrap.appendChild(btn);
+  });
+}
+
+function updateDots() {
+  const dots = document.querySelectorAll(".dot");
+  dots.forEach((dot, i) => {
+    dot.className = "dot";
+    if (i === state.currentIndex) dot.classList.add("active");
+    if (!state.finished) {
+      if (state.answers[i] !== undefined) dot.classList.add("answered");
+    } else {
+      const q = state.questions[i];
+      if (state.answers[i] === q.answerIndex) dot.classList.add("res-ok");
+      else dot.classList.add("res-err");
+    }
+  });
+}
+
+function renderQuestion() {
+  const idx = state.currentIndex;
+  const total = state.questions.length;
+  const q = state.questions[idx];
+
+  document.getElementById("counter").textContent = `Вопрос ${idx + 1} из ${total}`;
+  document.getElementById("fill").style.width = `${((idx + 1) / total) * 100}%`;
+
+  const letters = ["А", "Б", "В", "Г"];
+  let readingHtml = "";
+  if (q.readingText) {
+    readingHtml = `<div class="reading-box"><h4>Текст для чтения: «${q.readingText.title}»</h4><div>${q.readingText.body}</div></div>`;
+  }
+
+  const optionsHtml = q.options.map((opt, i) => {
+    let cls = "opt";
+    if (state.finished) {
+      if (i === q.answerIndex) cls += " correct";
+      else if (state.answers[idx] === i) cls += " wrong";
+    }
+    const checked = state.answers[idx] === i ? "checked" : "";
+    const disabled = state.finished ? "disabled" : "";
+    return `<label class="${cls}"><input type="radio" name="opt" value="${i}" ${checked} ${disabled}><span><strong>${letters[i]}.</strong> ${opt}</span></label>`;
+  }).join("");
+
+  let fbHtml = "";
+  if (state.finished) {
+    const isOk = state.answers[idx] === q.answerIndex;
+    fbHtml = `<div style="margin-top:12px; font-weight:700; color:${isOk ? "#15803d" : "#b91c1c"}">
+      ${isOk ? "✓ Верно (1 балл)" : `✗ Неверно. Правильный ответ: ${letters[q.answerIndex]}. ${q.options[q.answerIndex]}`}
+    </div>`;
+  }
+
+  document.getElementById("question-card").innerHTML = `
+    <span class="badge">${q.section} • Задание ${q.number}</span>
+    ${readingHtml}
+    <div class="q-title">${q.question}</div>
+    <div>${optionsHtml}</div>
+    ${fbHtml}
+  `;
+
+  if (!state.finished) {
+    document.querySelectorAll('input[name="opt"]').forEach(el => {
+      el.onchange = e => {
+        state.answers[idx] = Number(e.target.value);
+        updateDots();
+      };
+    });
+  }
+
+  document.getElementById("prev").disabled = idx === 0;
+  document.getElementById("next").disabled = idx === total - 1;
+  updateDots();
+}
+
+document.getElementById("prev").onclick = () => {
+  if (state.currentIndex > 0) { state.currentIndex--; renderQuestion(); }
+};
+document.getElementById("next").onclick = () => {
+  if (state.currentIndex < state.questions.length - 1) { state.currentIndex++; renderQuestion(); }
+};
+
+document.getElementById("finish").onclick = () => {
+  if (state.finished) {
+    document.getElementById("test-screen").classList.add("hidden");
+    document.getElementById("result-screen").classList.remove("hidden");
+    return;
+  }
+  const unanswered = state.questions.length - Object.keys(state.answers).length;
+  const msg = unanswered > 0
+    ? `Не отвечено вопросов: ${unanswered}. Всё равно завершить тест и отправить результат?`
+    : "Завершить тестирование и отправить результат учителю?";
+  if (!confirm(msg)) return;
+
+  finishTest();
+};
+
+function finishTest() {
+  state.finished = true;
+  let mathScore = 0, scienceScore = 0, readingScore = 0;
+
+  const details = state.questions.map((q, i) => {
+    const ok = state.answers[i] === q.answerIndex;
+    if (ok) {
+      if (q.section === "Математическая грамотность") mathScore++;
+      else if (q.section === "Естественнонаучная грамотность") scienceScore++;
+      else if (q.section === "Читательская грамотность") readingScore++;
+    }
+    return { n: i + 1, s: q.section[0], ok: ok ? 1 : 0 };
+  });
+
+  const totalScore = mathScore + scienceScore + readingScore;
+  const percent = Math.round((totalScore / 50) * 100);
+
+  state.resultPayload = {
+    studentName: state.studentName,
+    studentClass: state.studentClass,
+    variantId: state.variantId,
+    mathScore,
+    scienceScore,
+    readingScore,
+    totalScore,
+    percent,
+    timestamp: new Date().toISOString(),
+    details
+  };
+
+  document.getElementById("res-student-info").textContent =
+    `Ученик: ${state.studentName} | Класс: ${state.studentClass} | Код варианта: ${state.variantId}`;
+
+  const rows = [
+    ["Математическая грамотность", mathScore, 20],
+    ["Естественнонаучная грамотность", scienceScore, 20],
+    ["Читательская грамотность", readingScore, 10]
+  ];
+
+  document.getElementById("res-tbody").innerHTML = rows.map(r => `
+    <tr>
+      <td>${r[0]}</td>
+      <td><strong>${r[1]}</strong></td>
+      <td>${r[2]}</td>
+      <td>${Math.round((r[1] / r[2]) * 100)}%</td>
+    </tr>
+  `).join("") + `
+    <tr class="total-row">
+      <td>ИТОГОВЫЙ БАЛЛ МОДО</td>
+      <td>${totalScore}</td>
+      <td>50</td>
+      <td>${percent}%</td>
+    </tr>
+  `;
+
+  document.getElementById("test-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.remove("hidden");
+
+  sendToGoogleDrive(state.resultPayload);
+}
+
+async function sendToGoogleDrive(payload) {
+  const statusEl = document.getElementById("drive-status");
+  const url = getGasUrl();
+  if (!url) {
+    statusEl.className = "status-box";
+    statusEl.textContent = "URL Google Apps Script не задан. Баллы показаны на экране; для автоматической записи на Google Диск укажите URL веб-приложения в настройках.";
+    return;
+  }
+  try {
+    await fetch(url, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    statusEl.className = "status-box status-ok";
+    statusEl.textContent = "✓ Результаты успешно отправлены на Google Диск учителя!";
+  } catch (err) {
+    statusEl.className = "status-box status-err";
+    statusEl.textContent = "Ошибка отправки по сети. Нажмите «Скачать резервный файл результата» и передайте учителю.";
+  }
+}
+
+document.getElementById("review-btn").onclick = () => {
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("test-screen").classList.remove("hidden");
+  document.getElementById("finish").textContent = "Вернуться к таблице баллов";
+  state.currentIndex = 0;
+  renderQuestion();
+};
+
+document.getElementById("download-json-btn").onclick = () => {
+  if (!state.resultPayload) return;
+  const blob = new Blob([JSON.stringify(state.resultPayload, null, 2)], { type: "application/json;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `МОДО_4кл_${state.studentName.replace(/\s+/g, "_")}_${state.variantId}.json`;
+  a.click();
+};
+</script>
+</body>
+</html>
